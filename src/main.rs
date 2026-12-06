@@ -717,7 +717,7 @@ fn issue_session(login: &str, secret: &str) -> Option<String> {
     encode(
         &Header::default(),
         &claims,
-        &EncodingKey::from_secret(secret.as_bytes()),
+        &EncodingKey::from_secret(secret.as_bytes()).ok()?,
     )
     .ok()
 }
@@ -725,7 +725,7 @@ fn issue_session(login: &str, secret: &str) -> Option<String> {
 fn verify_session(token: &str, secret: &str) -> Option<String> {
     decode::<Session>(
         token,
-        &DecodingKey::from_secret(secret.as_bytes()),
+        &DecodingKey::from_secret(secret.as_bytes()).ok()?,
         &Validation::default(),
     )
     .ok()
